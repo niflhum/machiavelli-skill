@@ -12,8 +12,8 @@
  *      - SKILL.md 不得出现 `### Framework N:`（该编号空间属于 frameworks/ 卡片 1-8）
  *      - `### Template N:` 编号须唯一且从 1 连续
  *      - frameworks/ 文件名前缀编号须唯一且从 1 连续
- *   3. 案例标题唯一（warning）：`# Case N: X` 之后不得再出现同名的无 `#` 行
- *      （R1 阶段为 warning，R3 去重后转 blocking）
+ *   3. 案例标题唯一（error）：`# Case N: X` 之后不得再出现同名的无 `#` 行
+ *      （R1 阶段为 warning；R3 批量去重后转 blocking）
  *
  * 用法：
  *   node scripts/check-refs.js                  # 校验项目
@@ -132,7 +132,7 @@ function numberingIssues(root) {
 // ---------------------------------------------------------------- 断言组 3
 
 function caseTitleIssues(root) {
-  const warnings = [];
+  const errors = [];
   const dirs = [path.join(root, 'cases'), path.join(root, 'cases', 'reverse')];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
@@ -148,21 +148,22 @@ function caseTitleIssues(root) {
       // 前 4 个非空行中若存在与 H1 完全同名的无标题行，即判定重复
       for (let i = 1; i < Math.min(lines.length, 5); i++) {
         if (lines[i] === h1) {
-          warnings.push(`标题重复: cases/.../${f} — H1 与第 ${i + 1} 行非空文本相同`);
+          const rel = path.relative(root, path.join(dir, f));
+          errors.push(`标题重复: ${rel} — H1 与第 ${i + 1} 个非空行同文`);
           break;
         }
       }
     }
   }
-  return warnings;
+  return errors;
 }
 
 // ---------------------------------------------------------------- 编排
 
 function audit(root, scanFiles = DEFAULT_SCAN) {
   return {
-    errors: [...checkRefs(root, scanFiles), ...numberingIssues(root)],
-    warnings: caseTitleIssues(root),
+    errors: [...checkRefs(root, scanFiles), ...numberingIssues(root), ...caseTitleIssues(root)],
+    warnings: [],
   };
 }
 
