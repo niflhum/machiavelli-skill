@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [1.8.5] — 2026-12-07
+
+R1「引用与真源」：修门禁假绿、消编号歧义、退役空转的 publish 链路。本轮不涉及内容改写。
+
+### Fixed
+- **编号空间冲突**：SKILL.md Part 5 的 5 项由 `### Framework 1-5` 改为 `### Template 1-5`。此前与 `frameworks/` 的 8 张卡片共用 1-8 编号空间，Part 4 声明的「写作模式仅用 frameworks 2, 4, 5」在两种读法下指向完全不同的对象（模板 vs 德能机运/畏惧爱戴/学会为恶）
+- **门禁假绿**：`scripts/check-refs.js` 新增结构断言（引用存在性 / 编号唯一性 / 案例标题唯一），此前 `validate-versions.js` 只比对版本号字符串，在 31 处断链 + 两套编号并存的状态下仍输出 `Validation PASSED`
+- **死代码**：`scripts/build-publish.js` 规则 3 的正则以 `### Case N:` 为锚点，而 Case 自 v1.8.1 起已移出 SKILL.md，该规则长期空转（命中数 0）
+
+### Removed
+- **publish 分发链路退役**：删除 `publish/`（10 文件）与 `scripts/build-publish.js`、`scripts/build-frameworks.js`。依据：`publish/SKILL.md` 引用 31 个 `cases|scenes|personality|monologues` 路径而 `publish/` 内仅 10 个文件（31 处断链）；`publish/frameworks` 压缩率仅 1%（3492→3454 字节）；`.clawhubignore` 又把 `publish/` 排除在发布之外——三重特征表明该链路从未被消费。发布改走根目录单真源
+- `validate-versions.js` 移除 publish 版本校验；`.clawhubignore` 移除 `publish/` 条目
+
+### Added
+- `scripts/check-refs.js`：三类断言 + `--selftest` 自校准（用已知坏样本验证检测器本身，防假阴性）+ `--scan <file>` 单文件扫描
+- `package.json`：`npm run check`（版本一致性 + 结构校验串联）、`npm run check:selftest`、`prepublishOnly`
+
+### Changed
+- README 特性表述由「8个可执行框架」更正为「5个文档模板 + 8个认知框架卡片」（原文列了 5 个名字却称 8 个）；结构树与构建章节同步
+
+---
+
 ## [1.8.4] — 2026-08-17
 
 ### Changed

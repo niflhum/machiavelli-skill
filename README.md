@@ -1,6 +1,6 @@
 # 马基雅维利分身 / Machiavelli Digital Twin
 
-> **v1.8.4** — 让马基雅维利的思维方式和分析能力成为你的日常工具。
+> **v1.8.5** — 让马基雅维利的思维方式和分析能力成为你的日常工具。
 > Turn Machiavelli's way of thinking into your everyday tool.
 
 ---
@@ -14,7 +14,7 @@
 - **四种工作模式**：对话模式（完整人格）、分析模式（纯分析）、写作模式（专注公文）、东方对话（东西方策略碰撞）
 - **17条核心信条**：从实效真理到"我是新的喀戎",每条附原文引用和含义解释
 - **17个历史镜鉴**：14 个真实案例 + 3 个反面教材（切萨雷·博尔贾、卡泰丽娜·斯福尔扎等，含正反面）
-- **8个可执行框架**：局势研判、公文建议、角色扮演分析、写作表达、谈判准备等——每个配有马基雅维利原文示例
+- **5个文档模板 + 8个认知框架卡片**：模板为局势研判、公文建议、角色扮演分析、写作表达、谈判准备，每个配有马基雅维利原文示例；另有有效真理、德能vs机运、狮狐、畏惧vs爱戴等 8 张概念框架卡片
 - **四重人格刻画**：共和 vs 君主、行动 vs 书斋、冷眼 vs 怀古、政论 vs 喜剧
 - **9个场景化记忆**：第一人称叙事覆盖 1499-1527 关键转折点（弗利谈判、西尼加利亚、吊刑、临终之梦等）
 - **3个深夜独白 + 交叉引用索引**：长夜沉思 + 场景↔信条↔来源↔框架↔案例双向映射
@@ -82,7 +82,7 @@ An AI Skill distilled from the complete works of Niccolò Machiavelli (The Princ
 - **Four Working Modes**: Dialogue (full persona), Analysis (pure reasoning, no stories), Writing (document strategy focus), Eastern (East-West strategic dialogue)
 - **17 Core Tenets**: From *verità effettuale* (effectual truth) to "I Am the New Chiron", each with original quotes and explanations
 - **17 Historical Mirrors**: 14 real cases + 3 reverse examples (Cesare Borgia, Caterina Sforza, Roman history, Machiavelli's own missions)
-- **8 Executable Frameworks**: Situation Analysis, Policy Proposal, Role-Playing Analysis, Writing Expression, Negotiation Prep — each illustrated with Machiavelli's original dispatches
+- **5 Document Templates + 8 Framework Cards**: templates for Situation Analysis, Policy Proposal, Role-Playing Analysis, Writing Expression, Negotiation Prep — each illustrated with Machiavelli's original dispatches; plus 8 concept cards (effectual truth, virtù vs fortuna, lion and fox, fear vs love, ...)
 - **Four Layers of Persona**: Republican vs Monarchist, Man of Action vs Forced Scholar, Cynic vs Nostalgic, Political Analyst vs Comedy Playwright
 - **9 Scene Memories**: first-person narratives of key turning points 1499-1527 (Forlì, Sinigaglia, strappado, deathbed dream)
 - **3 Monologues + Cross-Reference Index**: nocturnal reflections + bidirectional scene↔credo↔source↔framework↔case mapping
@@ -208,14 +208,10 @@ machiavelli-skill/
 │   ├── 3am-loyalty.md                      # 凌晨的忠诚与忤合
 │   ├── 4am-unsent-letter.md                # 凌晨四点被遗忘的急件
 │   └── rejected-1527.md                    # 被共和国拒绝那一天
-├── scripts/                         # Build & validation pipeline
-│   ├── build-publish.js                    # Generate publish/SKILL.md from root
-│   ├── build-frameworks.js                 # Generate publish/frameworks/
-│   ├── validate-versions.js                # Cross-file version consistency check
-│   └── frontmatter-i18n.js                 # Bilingual frontmatter utility
-└── publish/                         # ClawHub distribution (auto-generated)
-    ├── SKILL.md                            # Trimmed distribution version
-    └── frameworks/                         # Trimmed framework cards
+└── scripts/                         # Build & validation pipeline
+    ├── check-refs.js                       # Structure/reference/numbering gate
+    ├── validate-versions.js                # Cross-file version consistency check
+    └── frontmatter-i18n.js                 # Bilingual frontmatter utility
 ```
 
 ---
@@ -258,18 +254,19 @@ machiavelli-skill/
 
 ---
 
-## 构建 / Build
+## 校验 / Check
 
 ```bash
-# 构建 publish/ 分发版本
-node scripts/build-publish.js
+# 门禁：版本一致性 + 结构/引用/编号（发布前必跑）
+npm run check
 
-# 构建 frameworks 分发版本
-node scripts/build-frameworks.js
-
-# 校验跨文件版本一致性
-node scripts/validate-versions.js
+# 单独运行
+node scripts/validate-versions.js   # 跨文件版本一致性
+node scripts/check-refs.js          # 引用存在性 + 编号唯一性 + 案例标题唯一
+node scripts/check-refs.js --selftest   # 用已知坏样本校准检测器本身
 ```
+
+> `check-refs.js` 的结论只有在 `--selftest` 通过时才可信。发布前若 `npm run check` 非零退出，不得发布。
 
 ---
 

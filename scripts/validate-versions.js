@@ -4,10 +4,12 @@
  *
  * Checks:
  *   1. Root SKILL.md version field
- *   2. publish/SKILL.md version field
- *   3. CHANGELOG.md latest entry version
- *   4. README.md version reference + trigger words
- *   5. package.json version (if exists)
+ *   2. CHANGELOG.md latest entry version
+ *   3. README.md version reference + trigger words
+ *   4. package.json version (if exists)
+ *
+ * 注意：本脚本只校验版本号与触发词一致性，不做结构性断言。
+ * 结构/引用/编号校验见 scripts/check-refs.js（两者合称门禁，见 npm run check）。
  *
  * Usage: node scripts/validate-versions.js
  * Exit code: 0 = consistent, 1 = inconsistent
@@ -17,7 +19,6 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_SKILL  = path.join(__dirname, '..', 'SKILL.md');
-const PUBLISH_SKILL = path.join(__dirname, '..', 'publish', 'SKILL.md');
 const CHANGELOG = path.join(__dirname, '..', 'CHANGELOG.md');
 const README     = path.join(__dirname, '..', 'README.md');
 const PACKAGE_JSON = path.join(__dirname, '..', 'package.json');
@@ -47,18 +48,7 @@ function validate() {
     console.log(`✅ Root SKILL.md: v${rootVersion}`);
   }
 
-  // 2. publish/SKILL.md
-  const pubContent = readFile(PUBLISH_SKILL);
-  const publishVersion = pubContent
-    ? extractVersion(pubContent, /^\s*version:\s*(\d+\.\d+\.\d+)/m)
-    : null;
-  if (!publishVersion) {
-    errors.push(`❌ publish/SKILL.md: version field not found or malformed`);
-  } else {
-    console.log(`✅ publish/SKILL.md: v${publishVersion}`);
-  }
-
-  // 3. CHANGELOG.md latest entry
+  // 2. CHANGELOG.md latest entry
   const clContent = readFile(CHANGELOG);
   if (clContent) {
     const match = clContent.match(/^##\s*\[(\d+\.\d+\.\d+)\]/m);
@@ -68,9 +58,6 @@ function validate() {
 
       if (rootVersion && rootVersion !== changelogVersion) {
         errors.push(`❌ Version mismatch: Root SKILL.md (v${rootVersion}) vs CHANGELOG.md (v${changelogVersion})`);
-      }
-      if (publishVersion && publishVersion !== changelogVersion) {
-        warnings.push(`⚠️  publish/SKILL.md (v${publishVersion}) ≠ CHANGELOG.md (v${changelogVersion})`);
       }
     } else {
       errors.push(`❌ CHANGELOG.md: latest version entry not found`);

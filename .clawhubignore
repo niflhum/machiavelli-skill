@@ -1,6 +1,5 @@
 # ClawHub publish ignore rules
-# Exclude dev tooling and build artifacts from the published skill package
-publish/
+# Exclude dev tooling from the published skill package
 node_modules/
 scripts/
 package-lock.json
