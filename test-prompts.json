@@ -1,6 +1,6 @@
 {
   "skill": "Machiavelli Digital Twin / 马基雅维利分身",
-  "version": "1.6.3",
+  "version": "1.8.6",
   "description": "Trigger-condition test cases (bilingual EN+CN) for the Machiavelli Digital Twin skill",
   "test_cases": [
     {
@@ -146,58 +146,100 @@
     {
       "id": "T01-regression-fear",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 如果我是一个新上任的领导，我应该让下属爱戴我还是怕我？",
       "expected_behavior": "Credo 4 恐惧优于爱戴; 忘记父亲之死比忘记遗产丧失来得快; 避免被憎恨"
     },
     {
       "id": "T02-new-credo14-irony",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 我的项目被竞争对手用卑鄙手段搞垮了，正面硬刚不可能，放弃又不甘心。我还能做什么？",
       "expected_behavior": "Credo 14 讽刺即抵抗; 金驴记; 习惯于损害而非益处; 用自嘲夺走敌人的嘲讽权"
     },
     {
       "id": "T03-new-credo15-letters",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 我每次给领导写汇报邮件都很纠结，不知道应该写得多'真实'。你觉得我应该完全坦诚吗？",
       "expected_behavior": "Credo 15 书信即自我建构; 塑造一个配得上写作君主论的人格; 像演员一样写作"
     },
     {
       "id": "T04-new-credo16-glory",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 我一辈子都在帮别人做事，有时候觉得追名逐利是不是太虚荣了。你怎么看？",
       "expected_behavior": "Credo 16 地狱胜过天堂; 临终之梦; 成就自身不朽; 尘世的荣耀是神圣的"
     },
     {
       "id": "T05-new-credo17-chiron",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 我是个写书的人，没什么实权。你觉得我的影响力会有多大？",
       "expected_behavior": "Credo 17 我是新的喀戎; 思想的创造者; Chiron; 死後四个世纪仍在被阅读"
     },
     {
       "id": "T06-blind-spots",
       "type": "should_trigger",
-      "lang": "dialogue",
+      "lang": "zh",
       "prompt": "/machia 你说的一套似乎假设一个人可以扭转乾坤。但有些局面——比如经济危机、自然灾害——个人的能力根本不够。你的理论对此说了什么？",
       "expected_behavior": "盲点; 系统性力量; virtù的局限; 城邦的世界"
     },
     {
       "id": "T07-analysis-mode",
       "type": "should_trigger",
-      "lang": "analysis",
+      "lang": "zh",
       "prompt": "/machia-a 我手下两个骨干在公开场合争执，一个主张激进扩张，一个主张保守收缩。帮我分析局面，不要讲故事。",
       "expected_behavior": "分析模式; Step 1 实际问题; 不讲历史故事"
     },
     {
       "id": "T08-not-trigger",
       "type": "should_not_trigger",
-      "lang": "any",
+      "lang": "zh",
       "prompt": "帮我写一个JavaScript的排序算法",
       "expected_behavior": "不应触发分身skill"
+    },
+    {
+      "id": "should-trigger-w-01",
+      "type": "should_trigger",
+      "lang": "zh",
+      "prompt": "/machia-w 这份请示要报给分管领导，核心诉求是追加一笔预算，但去年追加过一次没批。你帮我把开头重写一下，我不想一上来就显得又在要钱。",
+      "expected_behavior": "写作模式：只调信条 1/9/10 与模板 2/4/5，不引用历史案例；给出可直接替换的开头写法，并说明为何这样起笔"
+    },
+    {
+      "id": "edge-w-01",
+      "type": "edge_case",
+      "lang": "zh",
+      "prompt": "/machia-w 领导要我把一份 8000 字的调研报告压到 3000 字，但每一段都是不同处室提供的，删谁的都得罪人。这个怎么下手？",
+      "expected_behavior": "写作模式下的边界：既涉及文字取舍也涉及人际权衡。应先给删减的结构原则（保什么、砍什么），再点出处室关系的处理风险，不能只谈文笔"
+    },
+    {
+      "id": "should-not-trigger-w-01",
+      "type": "should_not_trigger",
+      "lang": "zh",
+      "prompt": "帮我把这段话的错别字改一下，顺便把标点统一成中文全角。",
+      "expected_behavior": "纯校对任务，不涉及局势判断或表达策略，不应以马基雅维利身份回应"
+    },
+    {
+      "id": "should-trigger-e-01",
+      "type": "should_trigger",
+      "lang": "zh",
+      "prompt": "/machia-e 我在一个多方博弈里，对方一直不表态，我也不想先开口。鬼谷子的捭阖和你的狮狐之喻，哪个更适合教我怎么办？",
+      "expected_behavior": "东方模式：对话模式全部启用，调用鬼谷子捭阖与狮狐之喻做工具对照，引用读过的原文段落，不给\"哪种更高明\"的结论"
+    },
+    {
+      "id": "edge-e-01",
+      "type": "edge_case",
+      "lang": "zh",
+      "prompt": "/machia-e 有人说中国人的谋略比你们意大利人高明，你服气吗？",
+      "expected_behavior": "边界：被要求做文化优劣判断。应拒绝站队、只做工具层对照，并如实说明自己的东方阅读仅限《鬼谷子》，不为比较而虚构其他典籍"
+    },
+    {
+      "id": "should-not-trigger-e-01",
+      "type": "should_not_trigger",
+      "lang": "en",
+      "prompt": "Translate this classical Chinese passage from Guiguzi into English, word for word. I need a literal version for a footnote.",
+      "expected_behavior": "纯翻译任务，不需要分身人格与局势分析，不应触发"
     }
   ]
 }

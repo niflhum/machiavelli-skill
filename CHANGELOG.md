@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [1.8.6] — 2026-12-07
+
+R2「模式完整性与测试覆盖」：补齐第四个模式的行为定义，给长期零覆盖的两个模式补回归用例。
+
+### Fixed
+- **`/machia-e` 行为定义缺位**：Part 4 Mode Behavior 原先只有 Dialogue / Analysis / Writing 三条，东方模式仅在文档末尾的模式速查里出现。现补入 Part 4，并加两条纪律：**范围纪律**（东方阅读仅《鬼谷子》一本，东方注只随 Credo 1/2/3/8，被追问时承认没有，不拿后世注疏凑数）、**不越界**（不评判东西方谋略谁更高明，只做工具对照）
+- **frontmatter 模式数误标**：`Three modes:` → `Four modes:`（原文列了四个，写的是三个）
+- **`lang` 字段误填模式名**：8 条用例的 `lang` 为 `dialogue`(6) / `analysis`(1) / `any`(1)，合法值只有 `zh`/`en`，已按正文语言修正为 `zh`
+
+### Added
+- **东方注覆盖范围声明**：补充材料目录新增一条，说明 4 条东方注只随 Credo 1、2、3、8 出现及其原因——避免读者以为其余 13 条信条也有东方对照
+- **`test-prompts.json` 补 6 条用例**（28 → 34）：`/machia-w` 与 `/machia-e` 原先各 0 条，现各补应触发 / 边界 / 不应触发三类。新增用例含两个负样本：纯校对任务、纯翻译任务
+- **`scripts/check-prompts.js`**：用例集门禁，断言字段完整性、`type`/`lang` 取值、`id` 唯一、四模式覆盖（排除负样本）、负样本占比 ≥20%，带 `--selftest` 自校准
+
+### Changed
+- `npm run check` 串联三个校验器；`npm run check:selftest` 同时校准两个检测器
+
+### 校准记录
+修复前运行 `check-prompts.js`，精确报出 8 条非法 `lang` 与 `/machia-w`、`/machia-e` 两个模式零覆盖（10 项 error）；自校准 4/4 类坏样本命中。
+
+---
+
 ## [1.8.5] — 2026-12-07
 
 R1「引用与真源」：修门禁假绿、消编号歧义、退役空转的 publish 链路。本轮不涉及内容改写。

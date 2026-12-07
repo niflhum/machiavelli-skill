@@ -1,6 +1,6 @@
 # 马基雅维利分身 / Machiavelli Digital Twin
 
-> **v1.8.5** — 让马基雅维利的思维方式和分析能力成为你的日常工具。
+> **v1.8.6** — 让马基雅维利的思维方式和分析能力成为你的日常工具。
 > Turn Machiavelli's way of thinking into your everyday tool.
 
 ---
@@ -210,6 +210,7 @@ machiavelli-skill/
 │   └── rejected-1527.md                    # 被共和国拒绝那一天
 └── scripts/                         # Build & validation pipeline
     ├── check-refs.js                       # Structure/reference/numbering gate
+    ├── check-prompts.js                    # Test-case coverage gate
     ├── validate-versions.js                # Cross-file version consistency check
     └── frontmatter-i18n.js                 # Bilingual frontmatter utility
 ```
@@ -250,7 +251,7 @@ machiavelli-skill/
 
 | 文件 | 用例数 | 版本 | 说明 |
 |------|--------|------|------|
-| `test-prompts.json` | 28 条 | v1.6.3 | 中英双语，包含 should_trigger / should_not_trigger / edge_case（合并自 v1.4.1 + v1.5.1） |
+| `test-prompts.json` | 34 条 | v1.8.6 | 中英双语，包含 should_trigger / should_not_trigger / edge_case；四个模式均有覆盖（v1.8.6 补 /machia-w、/machia-e 各 3 条，并修正 8 条 lang 字段） |
 
 ---
 
@@ -263,10 +264,11 @@ npm run check
 # 单独运行
 node scripts/validate-versions.js   # 跨文件版本一致性
 node scripts/check-refs.js          # 引用存在性 + 编号唯一性 + 案例标题唯一
-node scripts/check-refs.js --selftest   # 用已知坏样本校准检测器本身
+node scripts/check-prompts.js       # 用例字段/取值/模式覆盖/负样本占比
+npm run check:selftest              # 用已知坏样本校准两个检测器本身
 ```
 
-> `check-refs.js` 的结论只有在 `--selftest` 通过时才可信。发布前若 `npm run check` 非零退出，不得发布。
+> `check-refs.js` 与 `check-prompts.js` 的"通过"结论，只有在 `--selftest` 通过时才可信。发布前若 `npm run check` 非零退出，不得发布。
 
 ---
 

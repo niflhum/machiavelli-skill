@@ -1,10 +1,10 @@
 {
   "name": "machiavelli-skill",
-  "version": "1.8.5",
-  "description": "> **v1.8.5** — 让马基雅维利的思维方式和分析能力成为你的日常工具。 > Turn Machiavelli's way of thinking into your everyday tool.",
+  "version": "1.8.6",
+  "description": "> **v1.8.6** — 让马基雅维利的思维方式和分析能力成为你的日常工具。 > Turn Machiavelli's way of thinking into your everyday tool.",
   "scripts": {
-    "check": "node scripts/validate-versions.js && node scripts/check-refs.js",
-    "check:selftest": "node scripts/check-refs.js --selftest",
+    "check": "node scripts/validate-versions.js && node scripts/check-refs.js && node scripts/check-prompts.js",
+    "check:selftest": "node scripts/check-refs.js --selftest && node scripts/check-prompts.js --selftest",
     "prepublishOnly": "npm run check",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
